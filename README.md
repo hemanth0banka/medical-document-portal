@@ -1,134 +1,122 @@
 # Medical Document Portal
 
-The Medical Document Portal is a simple full-stack application that allows users to upload, download, and delete medical documents in PDF format. The backend provides REST APIs to handle file operations, while the frontend offers a clean interface to interact with these APIs.
-
-
----
-
-## Tech Stack
-
-- Frontend    -   React , HTML , CSS
-- Backend     -   NodeJs , Express
-- DataBase    -   Mysql with Sequelize
-
----
+A full-stack application for managing medical documents in PDF format. The React frontend communicates with a Node.js and Express backend that exposes document-management APIs.
 
 ## Features
 
-### Document Upload
+- Upload PDF documents.
+- View the list of uploaded documents.
+- Download a stored document.
+- Delete a document that is no longer needed.
 
-user can upload their all type of medical documents only in pdf format
+## Technology Stack
 
-### Document Download
+| Area | Technologies |
+|---|---|
+| Frontend | React, HTML, CSS, Vite |
+| Backend | Node.js, Express |
+| Database | MySQL, Sequelize |
+| File handling | Local server-side storage |
 
-user can download their uploaded documents at any time
+## Getting Started
 
-### Document Delete
+### Prerequisites
 
-user can also delete their uploaded documents when they dont need any more
+- Node.js and npm
+- MySQL server
 
-### View Documents
+### 1. Clone the repository
 
-user can view all his uploaded documents in list
-
----
-
-
-## How to Run the Project Locally
-
-Clone the repository
-```
+```bash
 git clone https://github.com/hemanth0banka/medical-document-portal.git
+cd medical-document-portal
 ```
 
-## Backend Setup
+### 2. Configure and start the backend
 
-1. Navigate to the backend folder:
-```
+```bash
 cd server
-```
-
-2. Install dependencies:
-```
 npm install
 ```
 
-3. Create .env file, Add your environment variables: 
+Create a `.env` file in the server directory with the database and server settings:
 
-- port = 1000
-- db_name = database name ('mydb')
-- db_username = database username ('username')
-- db_password = database password ('pass')
-- host = '127.0.0.1'
-- dialect = 'mysql'
-
-4. Start the backend server:
-
+```env
+PORT=1000
+db_name=mydb
+db_username=your_mysql_username
+db_password=your_mysql_password
+host=127.0.0.1
+dialect=mysql
 ```
+
+Replace the example database values with your local MySQL configuration. Do not commit credentials.
+
+Start the backend:
+
+```bash
 npm start
 ```
 
+The backend runs on port `1000` in the documented development setup.
 
-## Frontend Setup
+### 3. Configure and start the frontend
 
-1. Navigate to the frontend folder:
+Open a second terminal:
 
-```
+```bash
 cd frontend
-```
-
-2. Install dependencies:
-
-```
 npm install
 ```
 
-3. Create .env file, Add your environment variables:
+Create a `.env` file in the frontend directory:
 
-- VITE_apiUrl = 'http://localhost:1000'
-
-4. Start the frontend development server:
-
+```env
+VITE_apiUrl=http://localhost:1000
 ```
+
+Start the Vite development server:
+
+```bash
 npm run dev
 ```
 
----
+Open the local URL printed by Vite (the documented default is [http://localhost:5173](http://localhost:5173)).
 
+## API Examples
 
-## Example API Calls
+Upload a PDF:
 
-#### 1. Upload a Document
-
-```
+```bash
 curl -X POST http://localhost:1000/documents/upload \
   -F "file=@file.pdf"
 ```
 
-#### 2. List All Documents
+List documents:
 
-```
+```bash
 curl http://localhost:1000/documents
 ```
 
-#### 3. Download a Document
+Download a document by ID:
 
-```
+```bash
 curl -O http://localhost:1000/documents/1
 ```
 
-#### 4. Delete a Document
+Delete a document by ID:
 
-```
+```bash
 curl -X DELETE http://localhost:1000/documents/1
 ```
 
-## Note
-* This is the development setup. so Backend and Frontend are runs at two different ports
-* Frontend runs on port 5173 (Vite) 
-* Backend runs on port 1000 (Node/Express)
-* Only PDF files are supported.
-* The application assumes a single user.
-* Files are stored locally on the server.
+## Current Limitations
 
+- PDF files are the supported document format.
+- The current application is designed around a single-user workflow.
+- Uploaded files are stored locally on the server; persistent/shared cloud storage is not configured in this project.
+- The frontend and backend run as separate development servers.
 
+## Author
+
+Hemanth Kumar Banka · [GitHub](https://github.com/hemanth0banka)
